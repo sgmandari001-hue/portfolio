@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Portfólio de edição</title>
+<meta name="claude:search" content="Portfólio de edição de vídeo com Reels verticais e um vídeo horizontal, organizados por cliente. Fundo escuro, título grande em branco sobre vídeo de fundo com textura de tela, carrossel de logos dos clientes. Cada cliente tem uma fileira de vídeos que tocam ao clicar, e um botão leva ao WhatsApp. Parece um showreel ou portfólio de editor.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Poppins:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0b0c;--ink:#f4f4f2;--mute:#9a9a96;--line:#222224;--acc:#ff6a1a;--blue:#7fb8ff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,80px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+nav{position:absolute;inset:0 0 auto;z-index:3;display:flex;justify-content:flex-end;align-items:center;padding:18px max(5vw,16px);font-size:13px;font-weight:600}
+nav div{display:flex;gap:20px;flex-wrap:wrap;align-items:center}
+nav a{text-decoration:none;opacity:.85}nav a:hover{opacity:1;color:var(--acc)}
+.mark{font-weight:900;font-size:22px;letter-spacing:-.04em}
+
+/* hero */
+.hero{position:relative;min-height:min(92vh,820px);display:grid;align-items:end;overflow:hidden;background:#000}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.hero:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 40%,rgba(0,0,0,.75));pointer-events:none}
+.hero .in{position:relative;z-index:2;width:100%;padding:0 max(5vw,16px) clamp(40px,8vh,90px)}
+h1{margin:0;font-weight:900;font-size:clamp(56px,13vw,170px);line-height:.95;letter-spacing:-.02em;color:#fff}
+.sub{margin-top:18px;max-width:46ch;color:#ddd;font-size:clamp(15px,1.6vw,18px)}
+
+/* strip */
+.strip{border-top:1px solid var(--line);border-bottom:2px solid var(--acc);background:#0f0f10}
+.logos{overflow:hidden;margin-bottom:clamp(28px,4vw,48px);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.track{display:flex;width:max-content;animation:roll 30s linear infinite}
+.logos:hover .track{animation-play-state:paused}
+.lg{flex:none;display:grid;place-items:center;height:80px;padding:0 clamp(24px,4vw,48px);font-weight:900;font-size:clamp(18px,2vw,24px);color:#fff;opacity:.35;transition:opacity .25s;white-space:nowrap}
+.lg:hover{opacity:1}
+.lg img{width:auto;max-width:none;display:block}
+.lg i{font:400 30px/1 Italiana,serif;letter-spacing:.12em;text-transform:uppercase}
+.wa{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:999px;background:#25d366;color:#06210f;font-weight:800;text-decoration:none}
+.wa:hover{background:#3be37a}.wa:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.wa svg{width:22px;height:22px;fill:currentColor}
+nav .wa{min-height:40px;padding:8px 16px;font-size:13px}
+@keyframes roll{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.track{animation:none;flex-wrap:wrap;width:auto;justify-content:center}.track .dup{display:none}}
+.about{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:start}
+.about h2,.spec h2{font-weight:900;font-size:clamp(20px,2.4vw,26px);margin:0 0 8px;text-transform:uppercase}
+.about p{margin:0;color:#cfcfcb;max-width:56ch}
+.about b{color:var(--ink)}
+.spec{text-align:right}
+.spec ul{list-style:none;margin:0;padding:0;font-weight:600;line-height:1.7}
+.spec li b{font-weight:900}
+.nums{display:flex;gap:clamp(20px,5vw,64px);flex-wrap:wrap;margin-top:28px}
+.nums div{font-size:14px;color:var(--mute)}
+.nums strong{display:block;font-size:clamp(30px,4.4vw,52px);font-weight:900;line-height:1.05;color:var(--ink)}
+.nums div:first-child strong{color:var(--acc)}
+@media(max-width:700px){.about{grid-template-columns:minmax(0,1fr)}.spec{text-align:left}}
+
+/* edição */
+.sec{position:relative;overflow:hidden}
+.big{font-weight:900;font-size:clamp(56px,12vw,150px);line-height:.95;margin:0;letter-spacing:-.02em}
+.wide{margin-top:clamp(20px,3vw,36px);position:relative;border-radius:6px;overflow:hidden;background:#000;aspect-ratio:16/9}
+.wide video{width:100%;height:100%;display:block}
+.cap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:10px;color:var(--mute);font-size:14px}
+.cap b{color:var(--ink)}
+
+.client{border-top:1px solid var(--line);padding-top:clamp(28px,4vw,48px);margin-top:clamp(28px,4vw,48px)}
+.ch{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.ch h3{margin:0;font-weight:900;font-size:clamp(26px,3.6vw,40px);line-height:1.05}
+.ch p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.ctl{display:flex;gap:8px}
+.ctl button{width:44px;height:44px;border-radius:50%;border:1px solid #3a3a3c;background:transparent;color:var(--ink);font:700 18px Poppins,sans-serif;cursor:pointer}
+.ctl button:hover{border-color:var(--acc);color:var(--acc)}
+button:focus-visible,.card:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.card{flex:0 0 clamp(170px,22vw,240px);scroll-snap-align:start;position:relative;aspect-ratio:9/16;border-radius:6px;overflow:hidden;background:#151516;cursor:pointer}
+.card video{width:100%;height:100%;object-fit:cover;display:block}
+.card .t{position:absolute;inset:auto 0 0;padding:40px 12px 12px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-size:14px;font-weight:600;line-height:1.3;pointer-events:none;transition:opacity .2s}
+.card .t span{display:block;color:var(--acc);font-weight:800;font-size:13px;margin-top:4px}
+.card .pl{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center;pointer-events:none}
+.card .pl:before{content:"";border-left:11px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+.card.on .t,.card.on .pl{opacity:0}
+.note{color:var(--mute);font-size:13px;margin-top:28px}
+
+footer{border-top:2px solid var(--acc);background:#0f0f10}
+footer .in{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+footer .mark{font-size:28px}
+footer p{margin:0;color:var(--mute);font-size:14px}
+footer .ct{display:grid;gap:8px;justify-items:end}
+@media(max-width:600px){footer .ct{justify-items:start}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero video{display:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <video src="hero.mp4" autoplay muted loop playsinline poster="p/Dd0IKyCMmsF.jpg"></video>
+  <nav><div><a href="#edicao">Edição</a><a href="#clientes">Clientes</a><a class="wa" href="https://wa.me/5512997520796?text=Oi%20Samuel%2C%20vi%20seu%20portf%C3%B3lio" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a></div></nav>
+  <div class="in">
+   <h1>PORTFÓLIO</h1>
+    <p class="sub">Reels, vídeos falados e institucionais editados para marcas.</p>
+  </div>
+</header>
+
+<section class="band strip" id="clientes">
+  <div class="in">
+    <div class="logos" id="logos"></div>
+    <div class="about">
+      <div>
+        <h2>Quem edita?</h2>
+        <p>Edição pensada pro <b>feed</b>: gancho nos primeiros segundos, <b>corte no ritmo da fala</b>, legenda que acompanha a voz e inserts no momento certo. Cada vídeo aqui foi publicado de verdade, no perfil do cliente.</p>
+        <div class="nums" id="nums"></div>
+      </div>
+      <div class="spec">
+        <h2>Especialidades</h2>
+        <ul>
+          <li>Reels e <b>vídeo vertical</b></li>
+          <li><b>Legendas</b> dinâmicas</li>
+          <li>Cortes e <b>ritmo</b></li>
+          <li>Inserts e <b>motion</b></li>
+          <li>Vídeo <b>horizontal</b></li>
+          <li>Efeitos sonoros <b>(SFX)</b></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="edicao">
+  <div class="in">
+    <h2 class="big">EDIÇÃO</h2>
+    <div class="wide"><video src="v/Dd0IKyCMmsF.mp4" poster="p/Dd0IKyCMmsF.jpg" controls preload="none" playsinline></video></div>
+    <div class="cap"><span><b>Conferência Corafadj 26</b> · vídeo horizontal</span><span>16:9</span></div>
+    <div id="clients"></div>
+    <p class="note">Visualizações conforme o Instagram em dezembro de 2026. Clique num vídeo para tocar com som.</p>
+  </div>
+</section>
+
+<footer class="band" id="contato">
+  <div class="in">
+    <div><span class="mark">Samuel</span><p>Editor de vídeo</p></div>
+    <div class="ct"><a class="wa" href="https://wa.me/5512997520796?text=Oi%20Samuel%2C%20vi%20seu%20portf%C3%B3lio" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Chamar no WhatsApp</a><p>(12) 99752-0796</p></div>
+  </div>
+</footer>
+
+<script>
+{
+const C=[
+ {n:'Eco WM',s:'Veículos elétricos · São José dos Campos',v:[
+  ['DYzobDQgo1I','Bastidores na oficina','285 mil'],
+  ['DZxW4m_OBTC','A Eco na rua pintada','43,8 mil'],
+  ['DYrl_lkOeE6','Passeio noturno','18,1 mil'],
+  ['DZDl5CFul4K','Evento noturno','15,8 mil'],
+  ['DWCcsuQj8j3','Segurança','7.998'],
+  ['DZBD8JdBP0f','Estande de veículos elétricos','7.755'],
+  ['DWO2o00gJWU','Eco X2 · 500 watts','6.586'],
+  ['DaOVtAupmSH','Quando o produto quebra','5.322'],
+  ['DWT7q6nAEBC','Motor de potência','5.025'],
+  ['DZISFkVue1a','Peça por peça','3.939'],
+  ['DZs9Ti2hKU0','POV: sua Eco cabe em tudo','2.064']]},
+ {n:'Dr. Eiki Takemura',s:'Cirurgia plástica facial · São Paulo',v:[
+  ['DgpS44kBowY','Quais traços fazem você ser você?'],
+  ['Dge993vhYjv','Maxilar marcado a marteladas?'],
+  ['DgFsXo_nONQ','Visagismo masculino'],
+  ['DdmXP0qxqqb','Palestra']]},
+ {n:'Capi Couto · Centurian Aviation',s:'Pilotos e aviação executiva',v:[
+  ['Df0Kj3IBMa6','Do monomotor ao jato','2.783'],
+  ['Df2RbjOsYjv','O manto da invisibilidade','2.384'],
+  ['DdWxn51so8G','Por que experientes travam nos EUA'],
+  ['DdSD9F_M8ce','De zero horas a comandante'],
+  ['DdtbItaM_kz','Bastidores']]},
+ {n:'Vânia de Sene',s:'Imobiliária · São José dos Campos',v:[
+  ['DX7nKzbhpta','Casa · vista aérea'],
+  ['DXpl4mggSOd','Jardim Satélite do alto'],
+  ['DXeplLVjyEV','Apartamento · Jardim América'],
+  ['DWkApElj5DY','Área de lazer'],
+  ['DWZqSdjEaA2','Galpão de 247 m²']]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const L=[['Eco WM','logos/ecowm.png',72],['Dr. Eiki Takemura','logos/takemura.png',24],['Capi Couto · Centurian Aviation','logos/centurian.png',42],['Vânia de Sene','logos/vania.png',30],['Corafadj','',0]];
+const lg=(cls)=>L.map(([n,img,h])=>`<span class="lg ${cls}" title="${esc(n)}">${img?`<img src="${img}" alt="${esc(n)}" style="height:${h}px">`:`<i>${esc(n)}</i>`}</span>`).join('');
+document.getElementById('logos').innerHTML=`<div class="track">${lg('')}${lg('dup')}${lg('dup')}${lg('dup')}</div>`;
+const total=C.reduce((a,c)=>a+c.v.length,0)+1;
+document.getElementById('nums').innerHTML=[['285 mil','views no mais visto'],[total,'vídeos'],[C.length+1,'clientes']].map(([a,b])=>`<div><strong>${a}</strong>${b}</div>`).join('');
+document.getElementById('clients').innerHTML=C.map((c,i)=>`
+ <div class="client">
+  <div class="ch"><div><h3>${esc(c.n)}</h3><p>${esc(c.s)} · ${c.v.length} vídeos</p></div>
+   <div class="ctl"><button data-r="${i}" data-d="-1" aria-label="Anterior">‹</button><button data-r="${i}" data-d="1" aria-label="Próximo">›</button></div></div>
+  <div class="row" id="r${i}" tabindex="-1">${c.v.map(([id,t,views])=>`
+   <div class="card" tabindex="0" role="button" aria-label="Tocar: ${esc(t)}">
+    <video src="v/${id}.mp4" poster="p/${id}.jpg" preload="none" playsinline loop></video>
+    <div class="pl"></div>
+    <div class="t">${esc(t)}${views?`<span>${esc(views)} views</span>`:''}</div>
+   </div>`).join('')}</div>
+ </div>`).join('');
+
+const all=()=>document.querySelectorAll('video:not([autoplay])');
+const toggle=card=>{
+  const v=card.querySelector('video');
+  if(v.paused){all().forEach(o=>{if(o!==v){o.pause();o.closest('.card')?.classList.remove('on')}});v.muted=false;v.play().catch(()=>{v.muted=true;v.play()});card.classList.add('on')}
+  else{v.pause();card.classList.remove('on')}
+};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.ctl button');
+  if(b){const r=document.getElementById('r'+b.dataset.r);r.scrollBy({left:b.dataset.d*r.clientWidth*.8,behavior:'smooth'});return}
+  const c=e.target.closest('.card');if(c)toggle(c);
+});
+document.addEventListener('keydown',e=>{
+  const c=e.target.closest&&e.target.closest('.card');
+  if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toggle(c)}
+  const r=e.target.closest&&e.target.closest('.row');
+  if(r&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();r.scrollBy({left:(e.key==='ArrowRight'?1:-1)*r.clientWidth*.8,behavior:'smooth'})}
+});
+document.querySelector('.wide video').addEventListener('play',()=>all().forEach(o=>{if(!o.closest('.wide')){o.pause();o.closest('.card')?.classList.remove('on')}}));
+}
+</script>
+</body>
+</html>
