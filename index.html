@@ -109,7 +109,6 @@ footer .ct{display:grid;gap:8px;justify-items:end}
       <div>
         <h2>Quem edita?</h2>
         <p>Edição pensada pro <b>feed</b>: gancho nos primeiros segundos, <b>corte no ritmo da fala</b>, legenda que acompanha a voz e inserts no momento certo. Cada vídeo aqui foi publicado de verdade, no perfil do cliente.</p>
-        <div class="nums" id="nums"></div>
       </div>
       <div class="spec">
         <h2>Especialidades</h2>
@@ -180,8 +179,6 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const L=[['Eco WM','logos/ecowm.png',72],['Dr. Eiki Takemura','logos/takemura.png',24],['Capi Couto · Centurian Aviation','logos/centurian.png',42],['Vânia de Sene','logos/vania.png',30],['Corafadj','',0]];
 const lg=(cls)=>L.map(([n,img,h])=>`<span class="lg ${cls}" title="${esc(n)}">${img?`<img src="${img}" alt="${esc(n)}" style="height:${h}px">`:`<i>${esc(n)}</i>`}</span>`).join('');
 document.getElementById('logos').innerHTML=`<div class="track">${lg('')}${lg('dup')}${lg('dup')}${lg('dup')}</div>`;
-const total=C.reduce((a,c)=>a+c.v.length,0)+1;
-document.getElementById('nums').innerHTML=[['285 mil','views no mais visto'],[total,'vídeos'],[C.length+1,'clientes']].map(([a,b])=>`<div><strong>${a}</strong>${b}</div>`).join('');
 document.getElementById('clients').innerHTML=C.map((c,i)=>`
  <div class="client">
   <div class="ch"><div><h3>${esc(c.n)}</h3><p>${esc(c.s)} · ${c.v.length} vídeos</p></div>
